@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fam Emad · WordPress &amp; PHP Developer</title>
+<meta name="description" content="Fam Emad Azmy, WordPress and PHP developer in Cairo. Custom themes, plugins, multilingual builds and SEO-friendly sites.">
+<meta name="author" content="Fam Emad Azmy">
+<meta property="og:title" content="Fam Emad · WordPress &amp; PHP Developer">
+<meta property="og:description" content="Custom WordPress themes, plugins and multilingual builds. Cairo, Egypt.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="darvet-1.webp">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+
+<header class="top" id="top-bar">
+  <a class="brand" href="#top"><span class="brand__mark">FE</span><span class="brand__txt">Fam Emad</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+  </nav>
+  <div class="top__end">
+    <a class="top__cta" href="#contact" data-i18n="nav.contact">Contact</a>
+    <button class="lang" id="langToggle" type="button" aria-label="Switch language">ع</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="mobileMenu" hidden>
+  <a href="#work" data-i18n="nav.work">Work</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#skills" data-i18n="nav.skills">Skills</a>
+  <a href="#experience" data-i18n="nav.experience">Experience</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <p class="hero__tag mono"><span data-i18n="hero.tag">Portfolio, 2026</span><span class="dot"></span><span data-i18n="hero.place">Cairo, Egypt</span><span class="dot"></span><span data-i18n="hero.open">Open for freelance</span></p>
+    <h1 class="hero__name">
+      <span class="ln"><span class="ln__in">Fam</span></span>
+      <span class="ln ln--ghost"><span class="ln__in">Emad</span></span>
+    </h1>
+    <div class="hero__row">
+      <p class="hero__role"><em data-i18n="hero.role1">WordPress</em> <span data-i18n="hero.role2">&amp; PHP developer</span></p>
+      <p class="hero__lead" data-i18n="hero.lead">I build multilingual WordPress sites and the custom code behind them: custom themes, custom plugins, and the logic that holds a site together.</p>
+    </div>
+    <div class="hero__acts">
+      <a class="btn btn--lime" href="#work"><span data-i18n="hero.cta1">See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line" href="Fam-Emad-CV.pdf" download><span data-i18n="hero.cta2">Download CV</span></a>
+    </div>
+    <ul class="hero__stats">
+      <li><b data-count="30">30</b><span data-i18n="about.stat1">projects completed</span></li>
+      <li><b data-count="2">2</b><span data-i18n="about.stat2">years in web development</span></li>
+      <li><b data-count="20">20</b><span data-i18n="about.stat3">happy clients</span></li>
+    </ul>
+    <div class="hero__scroll mono" aria-hidden="true"><span data-i18n="hero.scroll">Scroll</span><i></i></div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band__track">
+      <span>WordPress</span><b>✦</b><span>PHP</span><b>✦</b><span>WooCommerce</span><b>✦</b><span>ACF</span><b>✦</b><span>Polylang</span><b>✦</b><span>JavaScript</span><b>✦</b><span>MySQL</span><b>✦</b><span>REST API</span><b>✦</b><span>Elementor</span><b>✦</b><span>SEO</span><b>✦</b>
+      <span>WordPress</span><b>✦</b><span>PHP</span><b>✦</b><span>WooCommerce</span><b>✦</b><span>ACF</span><b>✦</b><span>Polylang</span><b>✦</b><span>JavaScript</span><b>✦</b><span>MySQL</span><b>✦</b><span>REST API</span><b>✦</b><span>Elementor</span><b>✦</b><span>SEO</span><b>✦</b>
+    </div>
+  </div>
+
+  <section class="work" id="work">
+    <header class="sec">
+      <p class="mono sec__num">01 / <span data-i18n="work.eyebrow">Selected work</span></p>
+      <h2 class="sec__title" data-i18n="work.title">Three builds, three problems</h2>
+      <p class="sec__note" data-i18n="work.lead">Live sites, built and shipped end to end. Screenshots from the real thing.</p>
+    </header>
+
+    <article class="case">
+      <div class="case__head">
+        <span class="case__idx mono">01</span>
+        <div>
+          <p class="case__kicker mono" data-i18n="p1.kicker">Veterinary pharmaceuticals · catalog</p>
+          <h3>Darvet Egypt</h3>
+        </div>
+        <a class="case__go" href="https://darvet-egypt.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="case__media">
+        <figure class="shot shot--main" data-parallax="0.06"><img src="darvet-1.webp" alt="Darvet Egypt product catalog home page" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.12"><img src="darvet-2.webp" alt="Darvet Egypt category page" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.18"><img src="darvet-3.webp" alt="Darvet Egypt product page" width="1440" height="1080"></figure>
+      </div>
+      <div class="case__body">
+        <p data-i18n="p1.desc">A digital product catalog for a veterinary pharmaceutical company: the whole range, filterable, with an easy route from a product to a conversation with the sales team.</p>
+        <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p1.built">a custom JavaScript filtering system and the complex product data behind it in ACF, with the site running in two languages through Polylang.</span></p>
+        <ul class="chips"><li>WordPress</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>ACF</li><li>Polylang</li></ul>
+      </div>
+    </article>
+
+    <article class="case case--flip">
+      <div class="case__head">
+        <span class="case__idx mono">02</span>
+        <div>
+          <p class="case__kicker mono" data-i18n="p2.kicker">Cleaning services · Hail, Saudi Arabia</p>
+          <h3>AlbariqClean</h3>
+        </div>
+        <a class="case__go" href="https://albariqclean.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="case__media">
+        <figure class="shot shot--main" data-parallax="0.06"><img src="albariq-1.webp" alt="AlbariqClean cleaning services home page" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.12"><img src="albariq-2.webp" alt="AlbariqClean services page" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.18"><img src="albariq-3.webp" alt="AlbariqClean contact section" width="1440" height="1080"></figure>
+      </div>
+      <div class="case__body">
+        <p data-i18n="p2.desc">A service site for a cleaning company, built to be found in local search and to turn visitors into enquiries.</p>
+        <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p2.built">a clean, crawlable structure and light interactive sections, so pages are easy to index and easy to read on a phone.</span></p>
+        <ul class="chips"><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>Rank Math SEO</li></ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case__head">
+        <span class="case__idx mono">03</span>
+        <div>
+          <p class="case__kicker mono" data-i18n="p3.kicker">Bilingual web app · France</p>
+          <h3>Vortware</h3>
+        </div>
+        <a class="case__go" href="https://vortware.fr/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="case__media">
+        <figure class="shot shot--main" data-parallax="0.06"><img src="vortware-1.webp" alt="Vortware bilingual web app home page" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.12"><img src="vortware-2.webp" alt="Vortware dashboard" width="1440" height="1080"></figure>
+        <figure class="shot" data-parallax="0.18"><img src="vortware-3.webp" alt="Vortware chatbot" width="1440" height="1080"></figure>
+      </div>
+      <div class="case__body">
+        <p data-i18n="p3.desc">A French and English web application with smart tools that help a visitor describe what they need before anyone picks up the phone.</p>
+        <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p3.built">a custom chatbot that qualifies client needs, and a custom dashboard the team uses to manage the data behind it.</span></p>
+        <ul class="chips"><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>Custom Post Types</li><li>ACF</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="about" id="about">
+    <header class="sec">
+      <p class="mono sec__num">02 / <span data-i18n="about.eyebrow">About</span></p>
+    </header>
+    <div class="about__grid">
+      <p class="about__big" data-i18n="about.big">I take an idea that has outgrown a page builder and build the thing properly.</p>
+      <div class="about__txt">
+        <p data-i18n="about.p1">I am a WordPress and PHP developer. Custom themes, custom plugins, and the front-end and back-end logic that hold a site together.</p>
+        <p data-i18n="about.p2">My foundation comes from the Information Technology Institute (ITI) in Egypt: data structures, object-oriented programming and REST APIs. That is why I do not stop at ready-made tools, I write the code a project actually needs.</p>
+        <p data-i18n="about.p3">The result is a site that looks sharp, holds up under real traffic, and is easy for the client to run afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <header class="sec">
+      <p class="mono sec__num">03 / <span data-i18n="skills.eyebrow">Skills</span></p>
+      <h2 class="sec__title" data-i18n="skills.title">The toolkit</h2>
+    </header>
+    <dl class="rows">
+      <div class="row"><dt class="mono" data-i18n="skills.g1">CMS &amp; web</dt><dd><span>WordPress</span><span>WooCommerce</span><span>Elementor</span><span>Gutenberg</span><span>ACF</span><span>Polylang</span></dd></div>
+      <div class="row"><dt class="mono" data-i18n="skills.g2">Programming</dt><dd><span>PHP</span><span>JavaScript</span><span>TypeScript</span><span>C#</span><span>OOP</span></dd></div>
+      <div class="row"><dt class="mono" data-i18n="skills.g3">Front-end</dt><dd><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span data-i18n="skills.responsive">Responsive design</span></dd></div>
+      <div class="row"><dt class="mono" data-i18n="skills.g4">Back-end</dt><dd><span>REST API</span><span>WP_Query</span><span data-i18n="skills.cpt">Custom post types</span><span data-i18n="skills.themeplugin">Themes &amp; plugins</span><span>MySQL</span></dd></div>
+      <div class="row"><dt class="mono" data-i18n="skills.g5">Tools</dt><dd><span>Git</span><span>GitHub</span><span>Microsoft Azure</span></dd></div>
+      <div class="row"><dt class="mono" data-i18n="skills.g6">Also</dt><dd><span data-i18n="skills.seo">SEO optimization</span><span data-i18n="skills.perf">Site performance</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="exp" id="experience">
+    <header class="sec">
+      <p class="mono sec__num">04 / <span data-i18n="exp.eyebrow">Experience</span></p>
+      <h2 class="sec__title" data-i18n="exp.title">Where I worked and trained</h2>
+    </header>
+    <ol class="tl">
+      <li class="tl__item">
+        <p class="tl__when mono" data-i18n="exp.since">Since 2024</p>
+        <div class="tl__body">
+          <h3 data-i18n="exp.job1">WordPress developer · iLamp</h3>
+          <p data-i18n="exp.job1desc">Building, customizing and optimizing WordPress sites and plugins: theme development, WooCommerce, SEO-friendly responsive builds.</p>
+        </div>
+      </li>
+      <li class="tl__item">
+        <p class="tl__when mono">11/2023 - 03/2024</p>
+        <div class="tl__body">
+          <h3 data-i18n="exp.job2">Software development internship · ITI</h3>
+          <p data-i18n="exp.job2desc">Information Technology Institute, Egypt. Programming foundations (OOP, data structures, operating systems and web development), then hands-on front-end and back-end training applied to WordPress.</p>
+        </div>
+      </li>
+      <li class="tl__item">
+        <p class="tl__when mono" data-i18n="exp.edu">Education</p>
+        <div class="tl__body">
+          <h3 data-i18n="exp.degree">Bachelor of Science</h3>
+          <p data-i18n="exp.langline">Languages: Arabic (native), English (B2), German (A2).</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="mono sec__num">05 / <span data-i18n="contact.eyebrow">Contact</span></p>
+    <h2 class="contact__big">
+      <span data-i18n="contact.l1">Have a site</span>
+      <span class="ghost" data-i18n="contact.l2">that needs</span>
+      <span data-i18n="contact.l3">doing properly?</span>
+    </h2>
+    <a class="contact__mail" href="mailto:famemad62@gmail.com">famemad62@gmail.com</a>
+    <div class="contact__links">
+      <a href="https://wa.me/201555810298" target="_blank" rel="noopener"><span class="mono" data-i18n="contact.phone">Phone / WhatsApp</span><span dir="ltr">+20 155 581 0298</span></a>
+      <a href="https://www.linkedin.com/in/fam-emad-12856020b/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><span dir="ltr">fam-emad</span></a>
+      <a href="https://github.com/FamEmad5" target="_blank" rel="noopener"><span class="mono">GitHub</span><span dir="ltr">FamEmad5</span></a>
+      <a href="Fam-Emad-CV.pdf" download><span class="mono" data-i18n="contact.cv">CV</span><span data-i18n="contact.cvfile">PDF, one page</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="mono" dir="ltr">© <span id="year">2026</span> Fam Emad Azmy</p>
+  <p class="mono" data-i18n="footer.built">Built by hand with HTML, CSS and JavaScript</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
