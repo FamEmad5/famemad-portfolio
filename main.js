@@ -120,6 +120,8 @@
     root.classList.add('static');
     var all = document.querySelectorAll('.rv,.shot');
     for (var s = 0; s < all.length; s++) all[s].classList.add('in');
+  } else {
+    root.classList.add('rv-on');
   }
 
   /* top bar + rail */
@@ -208,10 +210,12 @@
   var pxItems = [].slice.call(document.querySelectorAll('[data-parallax]'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function parallax() {
-    if (reduce || staticMode || !pxItems.length) return;
+    if (staticMode || !pxItems.length) return;
     var vh = window.innerHeight;
     pxItems.forEach(function (el) {
       var r = el.getBoundingClientRect();
+      if (r.top < vh + 120 && r.bottom > -120) el.classList.add('in');
+      if (reduce) return;
       if (r.bottom < -200 || r.top > vh + 200) return;
       var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
       var off = (r.top + r.height / 2 - vh / 2) * -speed;

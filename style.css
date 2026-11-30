@@ -199,8 +199,9 @@ html[lang="ar"] .tl__body h3{font-family:'IBM Plex Sans Arabic',var(--body)}
 /* reveal + clip */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-.shot{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease)}
-.shot.in{clip-path:inset(0 0 0 0)}
+.shot{transition:clip-path 1s var(--ease)}
+html.rv-on .shot{clip-path:inset(0 0 100% 0)}
+html.rv-on .shot.in{clip-path:inset(0 0 0 0)}
 html.static .rv{opacity:1;transform:none;transition:none}
 html.static .shot{clip-path:none;transition:none}
 html.static .ln__in{transform:none;animation:none}
