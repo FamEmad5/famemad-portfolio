@@ -151,16 +151,32 @@
   }
 
   /* reveal */
-  var targets = document.querySelectorAll('.rv,.shot');
+  var targets = document.querySelectorAll('.rv');
+  var shotHosts = document.querySelectorAll('.case');
+  function revealShots(host) {
+    var ss = host.querySelectorAll('.shot');
+    for (var q = 0; q < ss.length; q++) ss[q].classList.add('in');
+  }
   if ('IntersectionObserver' in window && !staticMode) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        revealShots(en.target);
+        io.unobserve(en.target);
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    targets.forEach(function (el) { io.observe(el); });
+    for (var t1 = 0; t1 < targets.length; t1++) io.observe(targets[t1]);
+    for (var t2 = 0; t2 < shotHosts.length; t2++) io.observe(shotHosts[t2]);
+    setTimeout(function () {
+      for (var h = 0; h < shotHosts.length; h++) {
+        var r = shotHosts[h].getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) revealShots(shotHosts[h]);
+      }
+    }, 500);
   } else {
-    targets.forEach(function (el) { el.classList.add('in'); });
+    for (var t3 = 0; t3 < targets.length; t3++) targets[t3].classList.add('in');
+    for (var t4 = 0; t4 < shotHosts.length; t4++) revealShots(shotHosts[t4]);
   }
 
   /* counters */
