@@ -44,8 +44,7 @@
       'exp.langline': 'Languages: Arabic (native), English (B2), German (A2).',
       'contact.eyebrow': 'Contact', 'contact.chan': 'Open channel', 'contact.email': 'Email', 'contact.send': 'Send a message',
       'contact.l1': 'Have a site', 'contact.l2': 'that needs', 'contact.l3': 'doing properly?',
-      'contact.phone': 'Phone / WhatsApp', 'contact.cv': 'CV', 'contact.cvfile': 'PDF, one page',
-      'footer.built': 'Built by hand with HTML, CSS and JavaScript'
+      'contact.phone': 'Phone / WhatsApp', 'contact.cv': 'CV', 'contact.cvfile': 'PDF, one page'
     },
     ar: {
       'nav.work': 'الأعمال', 'nav.about': 'عني', 'nav.skills': 'المهارات', 'nav.experience': 'الخبرة', 'nav.contact': 'تواصل',
@@ -88,8 +87,7 @@
       'exp.langline': 'اللغات: العربية (اللغة الأم)، الإنجليزية (B2)، الألمانية (A2).',
       'contact.eyebrow': 'تواصل', 'contact.chan': 'قناة مفتوحة', 'contact.email': 'الإيميل', 'contact.send': 'ابعت رسالة',
       'contact.l1': 'عندك موقع', 'contact.l2': 'محتاج يتعمل', 'contact.l3': 'صح؟',
-      'contact.phone': 'تليفون / واتساب', 'contact.cv': 'السيرة', 'contact.cvfile': 'PDF صفحة واحدة',
-      'footer.built': 'مبني بالإيد بـ HTML و CSS و JavaScript'
+      'contact.phone': 'تليفون / واتساب', 'contact.cv': 'السيرة', 'contact.cvfile': 'PDF صفحة واحدة'
     }
   };
   var TITLES = { en: 'Fam Emad · WordPress & PHP Developer', ar: 'فام عماد · مطوّر ووردبريس و PHP' };
