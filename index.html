@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="launch" aria-hidden="true"><b>Fam Emad</b><i></i><span class="mono">Ignition</span></div>
 <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
 
 <header class="top" id="top-bar">
@@ -28,12 +31,21 @@
     <a href="#skills" data-i18n="nav.skills">Skills</a>
     <a href="#experience" data-i18n="nav.experience">Experience</a>
   </nav>
+  <div class="hud mono" aria-hidden="true"><i></i><span id="hudSector" data-i18n="hud.launch">Launch</span><b id="hudClock">T+00:00</b></div>
   <div class="top__end">
     <a class="top__cta" href="#contact" data-i18n="nav.contact">Contact</a>
     <button class="lang" id="langToggle" type="button" aria-label="Switch language">ع</button>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i></button>
   </div>
 </header>
+<nav class="dots" id="dots" aria-label="Sectors">
+  <a href="#top" data-sec="top" aria-label="Launch"><span data-i18n="hud.launch">Launch</span></a>
+  <a href="#work" data-sec="work" aria-label="Work"><span data-i18n="nav.work">Work</span></a>
+  <a href="#about" data-sec="about" aria-label="About"><span data-i18n="nav.about">About</span></a>
+  <a href="#skills" data-sec="skills" aria-label="Skills"><span data-i18n="nav.skills">Skills</span></a>
+  <a href="#experience" data-sec="experience" aria-label="Experience"><span data-i18n="nav.experience">Experience</span></a>
+  <a href="#contact" data-sec="contact" aria-label="Contact"><span data-i18n="nav.contact">Contact</span></a>
+</nav>
 <div class="sheet" id="mobileMenu" hidden>
   <a href="#work" data-i18n="nav.work">Work</a>
   <a href="#about" data-i18n="nav.about">About</a>
@@ -45,6 +57,7 @@
 <main id="top">
   <section class="hero">
     <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__spot" aria-hidden="true"></div>
     <p class="hero__tag mono"><span data-i18n="hero.tag">Portfolio, 2026</span><span class="dot"></span><span data-i18n="hero.place">Cairo, Egypt</span><span class="dot"></span><span data-i18n="hero.open">Open for freelance</span></p>
     <h1 class="hero__name">
       <span class="ln"><span class="ln__in">Fam</span></span>
@@ -57,6 +70,12 @@
     <div class="hero__acts">
       <a class="btn btn--lime" href="#work"><span data-i18n="hero.cta1">See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn--line" href="Fam-Emad-CV.pdf" download><span data-i18n="hero.cta2">Download CV</span></a>
+    </div>
+    <div class="hv" id="hv" aria-hidden="true" dir="ltr">
+      <canvas id="hvCanvas"></canvas>
+      <i class="hv__c hv__c--tl"></i><i class="hv__c hv__c--tr"></i><i class="hv__c hv__c--bl"></i><i class="hv__c hv__c--br"></i>
+      <p class="hv__hud mono"><span data-i18n="hv.mod">6 modules in orbit</span><b id="hvTilt">tilt +0 / +0</b></p>
+      <p class="hv__hint mono" data-i18n="hv.hint">move to tilt / click to pulse</p>
     </div>
     <ul class="hero__stats">
       <li><b data-count="30">30</b><span data-i18n="about.stat1">projects completed</span></li>
@@ -74,77 +93,110 @@
   </div>
 
   <section class="work" id="work">
+    <i class="orb orb--v orb--l" style="top:6%;--sz:min(52vw,440px)" data-parallax="-0.08" aria-hidden="true"></i>
+    <i class="orb orb--r" style="top:58%;--sz:min(40vw,320px)" data-parallax="-0.12" aria-hidden="true"></i>
     <header class="sec">
       <p class="mono sec__num">01 / <span data-i18n="work.eyebrow">Selected work</span></p>
       <h2 class="sec__title" data-i18n="work.title">Three builds, three problems</h2>
       <p class="sec__note" data-i18n="work.lead">Live sites, built and shipped end to end. Screenshots from the real thing.</p>
     </header>
 
-    <article class="case">
+    <article data-enter="dock" class="case scene" style="--acc:215,255,62">
       <div class="case__head">
-        <span class="case__idx mono">01</span>
+        <span class="case__idx mono"><small data-i18n="work.mission">Mission</small>01</span>
         <div>
           <p class="case__kicker mono" data-i18n="p1.kicker">Veterinary pharmaceuticals · catalog</p>
           <h3>Darvet Egypt</h3>
         </div>
         <a class="case__go" href="https://darvet-egypt.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
-      <div class="case__media">
-        <figure class="shot shot--main" data-parallax="0.06"><img src="darvet-1.webp" alt="Darvet Egypt product catalog home page" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.12"><img src="darvet-2.webp" alt="Darvet Egypt category page" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.18"><img src="darvet-3.webp" alt="Darvet Egypt product page" width="1440" height="1080"></figure>
-      </div>
-      <div class="case__body">
+      <div class="scene__grid">
+        <div class="scene__stage">
+          <div class="win" aria-label="darvet-egypt.com">
+            <div class="win__bar"><i></i><i></i><i></i><span class="win__url">darvet-egypt.com</span><b class="win__step">01 / 03</b></div>
+            <div class="win__view">
+          <figure class="view"><img src="darvet-1.webp" alt="Darvet Egypt product catalog home page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.home">Home page</figcaption></figure>
+          <figure class="view"><img src="darvet-2.webp" alt="Darvet Egypt category page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.category">Category page</figcaption></figure>
+          <figure class="view"><img src="darvet-3.webp" alt="Darvet Egypt product page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.product">Product page</figcaption></figure>
+            </div>
+          </div>
+          <ol class="scene__tabs"><li><button type="button" data-i="0"><b>01</b><span data-i18n="view.home">Home page</span></button></li><li><button type="button" data-i="1"><b>02</b><span data-i18n="view.category">Category page</span></button></li><li><button type="button" data-i="2"><b>03</b><span data-i18n="view.product">Product page</span></button></li></ol>
+        </div>
+        <div class="scene__info" data-title="Darvet Egypt">
         <p data-i18n="p1.desc">A digital product catalog for a veterinary pharmaceutical company: the whole range, filterable, with an easy route from a product to a conversation with the sales team.</p>
         <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p1.built">a custom JavaScript filtering system and the complex product data behind it in ACF, with the site running in two languages through Polylang.</span></p>
         <ul class="chips"><li>WordPress</li><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>ACF</li><li>Polylang</li></ul>
+      
+          <a class="btn btn--lime scene__cta" href="https://darvet-egypt.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
       </div>
     </article>
 
-    <article class="case case--flip">
+    <article data-enter="iris" class="case scene" style="--acc:179,157,255">
       <div class="case__head">
-        <span class="case__idx mono">02</span>
+        <span class="case__idx mono"><small data-i18n="work.mission">Mission</small>02</span>
         <div>
           <p class="case__kicker mono" data-i18n="p2.kicker">Cleaning services · Hail, Saudi Arabia</p>
           <h3>AlbariqClean</h3>
         </div>
         <a class="case__go" href="https://albariqclean.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
-      <div class="case__media">
-        <figure class="shot shot--main" data-parallax="0.06"><img src="albariq-1.webp" alt="AlbariqClean cleaning services home page" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.12"><img src="albariq-2.webp" alt="AlbariqClean services page" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.18"><img src="albariq-3.webp" alt="AlbariqClean contact section" width="1440" height="1080"></figure>
-      </div>
-      <div class="case__body">
+      <div class="scene__grid">
+        <div class="scene__stage">
+          <div class="win" aria-label="albariqclean.com">
+            <div class="win__bar"><i></i><i></i><i></i><span class="win__url">albariqclean.com</span><b class="win__step">01 / 03</b></div>
+            <div class="win__view">
+          <figure class="view"><img src="albariq-1.webp" alt="AlbariqClean cleaning services home page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.home">Home page</figcaption></figure>
+          <figure class="view"><img src="albariq-2.webp" alt="AlbariqClean services page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.services">Services page</figcaption></figure>
+          <figure class="view"><img src="albariq-3.webp" alt="AlbariqClean contact section" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.contact">Contact section</figcaption></figure>
+            </div>
+          </div>
+          <ol class="scene__tabs"><li><button type="button" data-i="0"><b>01</b><span data-i18n="view.home">Home page</span></button></li><li><button type="button" data-i="1"><b>02</b><span data-i18n="view.services">Services page</span></button></li><li><button type="button" data-i="2"><b>03</b><span data-i18n="view.contact">Contact section</span></button></li></ol>
+        </div>
+        <div class="scene__info" data-title="AlbariqClean">
         <p data-i18n="p2.desc">A service site for a cleaning company, built to be found in local search and to turn visitors into enquiries.</p>
         <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p2.built">a clean, crawlable structure and light interactive sections, so pages are easy to index and easy to read on a phone.</span></p>
         <ul class="chips"><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>Rank Math SEO</li></ul>
+      
+          <a class="btn btn--lime scene__cta" href="https://albariqclean.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
       </div>
     </article>
 
-    <article class="case">
+    <article data-enter="signal" class="case scene" style="--acc:226,255,150">
       <div class="case__head">
-        <span class="case__idx mono">03</span>
+        <span class="case__idx mono"><small data-i18n="work.mission">Mission</small>03</span>
         <div>
           <p class="case__kicker mono" data-i18n="p3.kicker">Bilingual web app · France</p>
           <h3>Vortware</h3>
         </div>
         <a class="case__go" href="https://vortware.fr/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </div>
-      <div class="case__media">
-        <figure class="shot shot--main" data-parallax="0.06"><img src="vortware-1.webp" alt="Vortware bilingual web app home page" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.12"><img src="vortware-2.webp" alt="Vortware dashboard" width="1440" height="1080"></figure>
-        <figure class="shot" data-parallax="0.18"><img src="vortware-3.webp" alt="Vortware chatbot" width="1440" height="1080"></figure>
-      </div>
-      <div class="case__body">
+      <div class="scene__grid">
+        <div class="scene__stage">
+          <div class="win" aria-label="vortware.fr">
+            <div class="win__bar"><i></i><i></i><i></i><span class="win__url">vortware.fr</span><b class="win__step">01 / 03</b></div>
+            <div class="win__view">
+          <figure class="view"><img src="vortware-1.webp" alt="Vortware bilingual web app home page" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.home">Home page</figcaption></figure>
+          <figure class="view"><img src="vortware-2.webp" alt="Vortware dashboard" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.dashboard">Dashboard</figcaption></figure>
+          <figure class="view"><img src="vortware-3.webp" alt="Vortware chatbot" width="1440" height="1080"><figcaption class="view__cap mono" data-i18n="view.chatbot">Chatbot</figcaption></figure>
+            </div>
+          </div>
+          <ol class="scene__tabs"><li><button type="button" data-i="0"><b>01</b><span data-i18n="view.home">Home page</span></button></li><li><button type="button" data-i="1"><b>02</b><span data-i18n="view.dashboard">Dashboard</span></button></li><li><button type="button" data-i="2"><b>03</b><span data-i18n="view.chatbot">Chatbot</span></button></li></ol>
+        </div>
+        <div class="scene__info" data-title="Vortware">
         <p data-i18n="p3.desc">A French and English web application with smart tools that help a visitor describe what they need before anyone picks up the phone.</p>
         <p class="case__did"><span class="mono" data-i18n="work.built">What I built</span><span data-i18n="p3.built">a custom chatbot that qualifies client needs, and a custom dashboard the team uses to manage the data behind it.</span></p>
         <ul class="chips"><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>Custom Post Types</li><li>ACF</li></ul>
+      
+          <a class="btn btn--lime scene__cta" href="https://vortware.fr/" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit the site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
       </div>
     </article>
   </section>
 
   <section class="about" id="about">
+    <i class="orb orb--r" style="top:4%;--sz:min(56vw,460px)" data-parallax="-0.06" aria-hidden="true"></i>
     <header class="sec">
       <p class="mono sec__num">02 / <span data-i18n="about.eyebrow">About</span></p>
     </header>
@@ -174,6 +226,7 @@
   </section>
 
   <section class="exp" id="experience">
+    <i class="orb orb--v orb--r" style="top:18%;--sz:min(36vw,260px)" data-parallax="-0.1" aria-hidden="true"></i>
     <header class="sec">
       <p class="mono sec__num">04 / <span data-i18n="exp.eyebrow">Experience</span></p>
       <h2 class="sec__title" data-i18n="exp.title">Where I worked and trained</h2>
