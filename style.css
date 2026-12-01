@@ -764,7 +764,13 @@ html.no-motion .comms__rings i{opacity:.25;transform:scale(.7)}
 .orbit-on .win__view{cursor:pointer}
 .orbit-on .win__view:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
 /* pages inside a project slide sideways */
-.orbit-on .scene .win__view .view{opacity:1;scale:1;rotate:0deg;clip-path:none;z-index:auto;translate:calc(var(--sx,1) * 100%) 0;transition:translate .75s cubic-bezier(.65,0,.25,1)}
-.orbit-on .scene .win__view .view.past{translate:calc(var(--sx,1) * -100%) 0;z-index:auto;clip-path:none}
-.orbit-on .scene .win__view .view.on{translate:0 0;z-index:auto;clip-path:none;transition-delay:0s}
+.orbit-on .scene .win__view{touch-action:pan-y}
+.orbit-on .scene .win__view .view{opacity:1;scale:none;rotate:none;translate:none;clip-path:none;z-index:auto;transform:translateX(calc(var(--sx,1) * 101%));transition:transform .7s cubic-bezier(.65,0,.25,1);will-change:transform}
+.orbit-on .scene .win__view .view.past{transform:translateX(calc(var(--sx,1) * -101%));z-index:auto;clip-path:none}
+.orbit-on .scene .win__view .view.on{transform:none;z-index:auto;clip-path:none;transition-delay:0s}
 html[dir="rtl"] .orbit-on .scene{--sx:-1}
+html.no-motion .orbit-on .scene .win__view .view{transition:none !important}
+.planet[data-enter] .pv{opacity:1;scale:none;rotate:none;translate:none;clip-path:none;z-index:auto;transform:translateX(calc(var(--sx,1) * 101%));transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.planet[data-enter] .pv.past{transform:translateX(calc(var(--sx,1) * -101%));clip-path:none;z-index:auto}
+.planet[data-enter] .pv.on{transform:none;clip-path:none;z-index:auto}
+html.no-motion .planet[data-enter] .pv{transition:none !important}
