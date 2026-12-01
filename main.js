@@ -6,7 +6,7 @@
     en: {
       'nav.work': 'Work', 'nav.about': 'About', 'nav.skills': 'Skills', 'nav.experience': 'Experience', 'nav.contact': 'Contact',
       'motion': 'Motion', 'hero.tag': 'Portfolio, 2026', 'hero.place': 'Cairo, Egypt', 'hero.open': 'Open for freelance',
-      'hero.role1': 'WordPress', 'hero.role2': '& PHP developer',
+      'name.full': 'Fam Emad', 'name.mark': 'FE', 'name.first': 'Fam', 'name.last': 'Emad', 'name.legal': 'Fam Emad Azmy', 'hero.role1': 'WordPress', 'hero.role2': '& PHP developer',
       'hero.lead': 'I build multilingual WordPress sites and the custom code behind them: custom themes, custom plugins, and the logic that holds a site together.',
       'hv.mod': '6 modules in orbit', 'hv.hint': 'move to tilt / click to pulse',
       'work.mission': 'Mission', 'hud.launch': 'Launch',
@@ -50,7 +50,7 @@
     ar: {
       'nav.work': 'الأعمال', 'nav.about': 'عني', 'nav.skills': 'المهارات', 'nav.experience': 'الخبرة', 'nav.contact': 'تواصل',
       'motion': 'الحركة', 'hero.tag': 'بورتفوليو 2026', 'hero.place': 'القاهرة، مصر', 'hero.open': 'متاح لمشاريع فريلانس',
-      'hero.role1': 'مطوّر ووردبريس', 'hero.role2': 'و PHP',
+      'name.full': 'فام عماد', 'name.mark': 'فع', 'name.first': 'فام', 'name.last': 'عماد', 'name.legal': 'فام عماد', 'hero.role1': 'مطوّر ووردبريس', 'hero.role2': 'و PHP',
       'hero.lead': 'أبني مواقع ووردبريس متعددة اللغات، والكود المخصص اللي وراها: قوالب وإضافات مخصصة، والمنطق اللي ماسك الموقع من الأول للآخر.',
       'hv.mod': 'ست وحدات في المدار', 'hv.hint': 'حرّك للإمالة / اضغط للنبضة',
       'work.mission': 'المهمة', 'hud.launch': 'الإقلاع',
@@ -793,11 +793,20 @@
         var pw = Math.min(50, (D * 0.7 / bw) * 100); beam.style.clipPath = 'polygon(0 0,100% 0,' + (50 + pw / 2) + '% 100%,' + (50 - pw / 2) + '% 100%)';
         draw();
       }
-      var a = 0, phi = 90, target = 90, raf = 0;
+      var a = 0, phi = 90, target = 90, raf = 0, dt = 0, DRIFT = 17, dRaf = 0, dLast = 0, dVis = true;
+      function dLoop(ts) {
+        dRaf = 0; if (reduce || !dVis || document.hidden) return;
+        if (dLast) dt += Math.min(0.1, (ts - dLast) / 1000); dLast = ts;
+        if (!raf) draw(); dRaf = requestAnimationFrame(dLoop);
+      }
+      function dStart() { if (!dRaf && !reduce && dVis && !document.hidden) { dLast = 0; dRaf = requestAnimationFrame(dLoop); } }
+      document.addEventListener('visibilitychange', dStart);
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { dVis = es[0].isIntersecting; dStart(); }, { threshold: 0 }).observe(sceneEl);
+      dStart();
       function draw() {
         var d = rtl() ? -1 : 1;
         for (var i = 0; i < n; i++) {
-          var th = (phi - 120 * i) * Math.PI / 180, s = Math.sin(th), t = (s + 1) / 2;
+          var dv = reduce ? 0 : DRIFT * (i === a ? 0.3 : 1) * Math.sin(dt * (0.55 + 0.13 * i) + i * 2.1), th = (phi - 120 * i + dv) * Math.PI / 180, s = Math.sin(th), t = (s + 1) / 2;
           var u = Math.max(0, Math.min(1, (t - 0.72) / 0.28)); u = u * u * (3 - 2 * u); var sc = 0.58 + 0.42 * u, size = D * sc;
           var x = cx + d * rx * Math.cos(th), y = cy + ry * s;
           var p = planets[i];
