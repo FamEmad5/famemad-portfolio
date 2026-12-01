@@ -749,7 +749,7 @@
         var body = document.createElement('span'); body.className = 'planet__body';
         sc.pfigs = sc.figs.map(function (f) {
           var im = f.querySelector('img'), fg = document.createElement('span'); fg.className = 'pv';
-          var c = document.createElement('img'); c.src = im.currentSrc || im.src; c.alt = ''; c.setAttribute('aria-hidden', 'true'); c.decoding = 'async';
+          var c = document.createElement('img'); c.src = im.currentSrc || im.src; c.alt = ''; c.setAttribute('aria-hidden', 'true'); c.decoding = 'async'; c.draggable = false;
           fg.appendChild(c); body.appendChild(fg); return fg;
         });
         var shade = document.createElement('span'); shade.className = 'planet__shade'; body.appendChild(shade);
@@ -809,15 +809,25 @@
           var x = cx + d * rx * Math.cos(th), y = cy + ry * s;
           var p = planets[i];
           p.style.width = size + 'px'; p.style.height = size + 'px';
-          p.style.left = (x - size / 2) + 'px'; p.style.top = (y - size / 2) + 'px';
-          p.style.zIndex = Math.round(1000 + s * 100);
-          p.style.setProperty('--dep', t.toFixed(3));
+          p.style.transform = 'translate3d(' + (x - size / 2).toFixed(1) + 'px,' + (y - size / 2).toFixed(1) + 'px,0)';
+          var z = Math.round(1000 + s * 100);
+          if (z !== p._z) { p._z = z; p.style.zIndex = z; }
+          var dep = t.toFixed(2);
+          if (dep !== p._dep) { p._dep = dep; p.style.setProperty('--dep', dep); }
         }
       }
-      function step() {
+      var stLast = 0;
+      function step(ts) {
         var diff = target - phi;
-        if (Math.abs(diff) < 0.08) { phi = target; draw(); raf = 0; return; }
-        phi += diff * (reduce ? 1 : 0.075); draw(); raf = requestAnimationFrame(step);
+        if (Math.abs(diff) < 0.08) { phi = target; draw(); raf = 0; stLast = 0; return; }
+        var k = 1;
+        if (!reduce) {
+          var now = ts || performance.now(), dtms = 16.7;
+          if (stLast) { dtms = Math.min(64, now - stLast); }
+          stLast = now;
+          k = 1 - Math.pow(1 - 0.075, dtms / 16.7);
+        }
+        phi += diff * k; draw(); raf = requestAnimationFrame(step);
       }
       function render() {
         scenes.forEach(function (sc, i) {
@@ -884,6 +894,7 @@
       });
       scenes.forEach(function (sc) {
         var vw = sc.el.querySelector('.win__view'); if (!vw) return;
+        vw.querySelectorAll('img').forEach(function (im) { im.draggable = false; });
         var sx0 = null, sy0 = 0, swiped = false;
         vw.addEventListener('pointerdown', function (e) { sx0 = e.clientX; sy0 = e.clientY; swiped = false; });
         vw.addEventListener('pointerup', function (e) {
