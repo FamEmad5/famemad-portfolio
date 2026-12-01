@@ -757,7 +757,7 @@
         var lab = document.createElement('span'); lab.className = 'planet__name mono'; lab.innerHTML = '<b>0' + (i + 1) + '</b> ' + name;
         p.appendChild(halo); p.appendChild(body); p.appendChild(lab);
         p.setAttribute('aria-label', name + ' (' + (i + 1) + '/' + n + ')');
-        p.addEventListener('click', function () { go(i); });
+        p.addEventListener('click', function () { if (i === a) return; grace(); go(i); });
         sceneEl.appendChild(p);
         /* panel: reuse the article for details; its window stage is replaced by the sphere */
         var st = sc.el.querySelector('.scene__stage'), tabs = sc.el.querySelector('.scene__tabs'), info = sc.el.querySelector('.scene__info');
@@ -848,18 +848,18 @@
         s2.el.classList.remove('enter'); void s2.el.offsetWidth; s2.el.classList.add('enter');
         if (!raf) raf = requestAnimationFrame(step);
       }
-      prev.addEventListener('click', function () { go(a - 1); });
-      next.addEventListener('click', function () { go(a + 1); });
+      prev.addEventListener('click', function () { grace(); go(a - 1); });
+      next.addEventListener('click', function () { grace(); go(a + 1); });
       orbit.addEventListener('keydown', function (e) {
         if (e.target.closest && e.target.closest('.scene__tabs')) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; }
-        if (e.key === 'ArrowRight') { go(a + (rtl() ? -1 : 1)); e.preventDefault(); }
-        else if (e.key === 'ArrowLeft') { go(a + (rtl() ? 1 : -1)); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { grace(); go(a + (rtl() ? -1 : 1)); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft') { grace(); go(a + (rtl() ? 1 : -1)); e.preventDefault(); }
       });
       var sx = null, sy = 0;
       sceneEl.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
       sceneEl.addEventListener('pointerup', function (e) {
         if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(a + ((dx < 0) !== rtl() ? 1 : -1));
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { grace(); go(a + ((dx < 0) !== rtl() ? 1 : -1)); }
       });
       sceneEl.addEventListener('pointercancel', function () { sx = null; });
       sceneEl.addEventListener('pointermove', function (e) {
@@ -875,14 +875,22 @@
       new MutationObserver(function () { lbl(); layout(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
       if (window.ResizeObserver) new ResizeObserver(function () { if (sceneEl.clientWidth !== W) layout(); }).observe(sceneEl);
 
-      /* idle auto-advance: the orbit turns by itself when nobody is interacting */
-      var AUTO_DELAY = 6000, autoTimer = 0, autoHold = false, autoVisible = false;
+      /* idle auto-advance: one timer plays the current project's pages, then turns the orbit to the next project */
+      var PAGE_DELAY = 5000, autoTimer = 0, autoHold = false, autoVisible = false;
       var fine = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)').matches : true;
+      function grace() { window.__famGrace = Date.now() + 20000; }
       function autoClear() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = 0; } }
       function autoArm() {
         autoClear();
         if (reduce || autoHold || !autoVisible || document.hidden) return;
-        autoTimer = setTimeout(function () { autoTimer = 0; go(a + 1); autoArm(); }, Math.max(AUTO_DELAY, (window.__famGrace || 0) - Date.now()));
+        autoTimer = setTimeout(tick, Math.max(PAGE_DELAY, (window.__famGrace || 0) - Date.now()));
+      }
+      function tick() {
+        if (reduce || autoHold || !autoVisible || document.hidden) { autoArm(); return; }
+        var sc = scenes[a];
+        if (sc.idx < sc.figs.length - 1) { setIdx(sc, sc.idx + 1); }
+        else { go(a + 1); }
+        autoArm();
       }
       /* the projected screen itself flips to the next page of the same project */
       scenes.forEach(function (sc) {
