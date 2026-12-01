@@ -703,3 +703,12 @@ html.no-motion .orbit-on .scene.enter .win,html.no-motion .orbit__beam.flare{ani
 
 @media (max-width:899px){.orbit__arr{top:60%}}
 .orbit-on .win__view{aspect-ratio:16/9}.orbit-on .scene__stage{max-width:540px}
+
+/* rounded project screen */
+.win{border-radius:20px;overflow:hidden}
+.win__view{border-radius:0 0 20px 20px}
+.orbit-on .win{border-radius:22px}
+.orbit-on .win__view{border-radius:0 0 22px 22px}
+.view img,.win__view img{border-radius:inherit}
+html[lang="ar"] .top__cta{letter-spacing:0;font-family:'IBM Plex Sans Arabic',var(--mono);font-size:13px;text-transform:none}
+html[lang="ar"] .case__idx small{font-family:'IBM Plex Sans Arabic',var(--mono);letter-spacing:0;word-spacing:0;text-transform:none}
