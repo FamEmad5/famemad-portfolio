@@ -120,15 +120,13 @@
       langBtn.textContent = lang === 'ar' ? 'EN' : 'ع';
       langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     }
-    try { localStorage.setItem('fam-lang', lang); } catch (e) {}
     paintMotion();
     if (window.__fam_after) window.__fam_after();
   }
 
   if (langBtn) langBtn.addEventListener('click', function () { applyLang(current === 'ar' ? 'en' : 'ar'); });
-  var saved = null;
-  try { saved = localStorage.getItem('fam-lang'); } catch (e) {}
-  if (saved === 'ar' || (!saved && (navigator.language || '').indexOf('ar') === 0)) applyLang('ar');
+  /* English is always the default: Arabic only after the visitor taps the toggle, never from browser language or a stored choice */
+  try { localStorage.removeItem('fam-lang'); } catch (e) {}
 
   /* motion on/off, remembered */
   var motionBtn = document.getElementById('motionToggle');
@@ -883,6 +881,20 @@
         function nextPage() { sc.started = true; setIdx(sc, (sc.idx + 1) % sc.figs.length); window.__famGrace = Date.now() + 20000; autoArm(); }
         vw.addEventListener('click', nextPage);
         vw.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); nextPage(); } });
+      });
+      scenes.forEach(function (sc) {
+        var vw = sc.el.querySelector('.win__view'); if (!vw) return;
+        var sx0 = null, sy0 = 0, swiped = false;
+        vw.addEventListener('pointerdown', function (e) { sx0 = e.clientX; sy0 = e.clientY; swiped = false; });
+        vw.addEventListener('pointerup', function (e) {
+          if (sx0 === null) return; var dx = e.clientX - sx0, dy = e.clientY - sy0; sx0 = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            swiped = true; var fwd = (dx < 0) !== rtl(); var n2 = sc.figs.length;
+            sc.started = true; setIdx(sc, (sc.idx + (fwd ? 1 : -1) + n2) % n2); window.__famGrace = Date.now() + 20000; autoArm();
+          }
+        });
+        vw.addEventListener('pointercancel', function () { sx0 = null; });
+        vw.addEventListener('click', function (e) { if (swiped) { swiped = false; e.stopImmediatePropagation(); } }, true);
       });
       function pageLbl() { var ar = rtl(); scenes.forEach(function (sc) { var vw = sc.el.querySelector('.win__view'); if (vw) vw.setAttribute('aria-label', ar ? 'الصفحة التالية في المشروع' : 'Next page of this project'); }); }
       pageLbl(); new MutationObserver(pageLbl).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
