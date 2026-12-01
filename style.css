@@ -541,10 +541,13 @@ html:not(.js) .hv,html:not(.js) .dots,html:not(.js) .hud{display:none}
 .win{background:rgba(9,9,13,.92);border:1px solid rgba(var(--acc),.42);box-shadow:0 44px 90px -50px #000,0 0 90px -36px rgba(var(--acc),.6);transform:perspective(1300px) rotateX(var(--crx,0deg)) rotateY(var(--cry,0deg));transition:transform .45s var(--ease)}
 .win__bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-block-end:1px solid var(--line);font:500 11px/1 var(--mono);color:#8d8d93;direction:ltr}
 .win__bar i{width:9px;height:9px;border-radius:50%;background:#2a2a30}
-.win__bar i:first-child{background:rgb(var(--acc))}
+.win__dots{position:relative;display:flex;gap:7px}
+.win__pip{position:absolute;top:0;inset-inline-start:0;width:9px;height:9px;border-radius:50%;background:rgb(var(--acc));transition:transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+html.no-motion .win__pip{transition:none}
 .win__url{margin-inline:auto;padding:5px 16px;background:rgba(255,255,255,.05);border-radius:99px;letter-spacing:.06em;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .win__step{color:rgb(var(--acc));font-weight:500;letter-spacing:.1em}
-.win__view{position:relative;aspect-ratio:4/3;overflow:hidden;background:#07070a;--px:0;--py:0}
+.win__view{position:relative;aspect-ratio:4/3;overflow:hidden;background:#07070a;--px:0;--py:0;clip-path:inset(0 round 0 0 20px 20px)}
+.win__view .view{border-radius:inherit}
 .view{position:absolute;inset:0;margin:0;overflow:hidden;background:#0a0a0d}
 .view img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .win__view:hover .view.on img{transform:scale(1.07) translate(calc(var(--px) * -10px),calc(var(--py) * -8px));transition-duration:.5s}
@@ -713,7 +716,7 @@ html.no-motion .orbit-on .scene.enter .win,html.no-motion .orbit__beam.flare{ani
 .win{border-radius:20px;overflow:hidden}
 .win__view{border-radius:0 0 20px 20px}
 .orbit-on .win{border-radius:22px}
-.orbit-on .win__view{border-radius:0 0 22px 22px}
+.orbit-on .win__view{border-radius:0 0 22px 22px;clip-path:inset(0 round 0 0 22px 22px)}
 .view img,.win__view img{border-radius:inherit}
 html[lang="ar"] .top__cta{letter-spacing:0;font-family:'IBM Plex Sans Arabic',var(--mono);font-size:13px;text-transform:none}
 html[lang="ar"] .case__idx small{font-family:'IBM Plex Sans Arabic',var(--mono);letter-spacing:0;word-spacing:0;text-transform:none}
