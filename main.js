@@ -42,7 +42,7 @@
       'exp.job2desc': 'Information Technology Institute, Egypt. Programming foundations (OOP, data structures, operating systems and web development), then hands-on front-end and back-end training applied to WordPress.',
       'exp.edu': 'Education', 'exp.degree': 'Bachelor of Science',
       'exp.langline': 'Languages: Arabic (native), English (B2), German (A2).',
-      'contact.eyebrow': 'Contact',
+      'contact.eyebrow': 'Contact', 'contact.chan': 'Open channel', 'contact.email': 'Email', 'contact.send': 'Send a message',
       'contact.l1': 'Have a site', 'contact.l2': 'that needs', 'contact.l3': 'doing properly?',
       'contact.phone': 'Phone / WhatsApp', 'contact.cv': 'CV', 'contact.cvfile': 'PDF, one page',
       'footer.built': 'Built by hand with HTML, CSS and JavaScript'
@@ -86,7 +86,7 @@
       'exp.job2desc': 'معهد تكنولوجيا المعلومات، مصر. أساسيات البرمجة (OOP، هياكل البيانات، أنظمة التشغيل وتطوير الويب)، بعدها تدريب عملي على الواجهة والباك إند مطبّق على ووردبريس.',
       'exp.edu': 'التعليم', 'exp.degree': 'بكالوريوس علوم',
       'exp.langline': 'اللغات: العربية (اللغة الأم)، الإنجليزية (B2)، الألمانية (A2).',
-      'contact.eyebrow': 'تواصل',
+      'contact.eyebrow': 'تواصل', 'contact.chan': 'قناة مفتوحة', 'contact.email': 'الإيميل', 'contact.send': 'ابعت رسالة',
       'contact.l1': 'عندك موقع', 'contact.l2': 'محتاج يتعمل', 'contact.l3': 'صح؟',
       'contact.phone': 'تليفون / واتساب', 'contact.cv': 'السيرة', 'contact.cvfile': 'PDF صفحة واحدة',
       'footer.built': 'مبني بالإيد بـ HTML و CSS و JavaScript'
@@ -710,7 +710,7 @@
             var gr = sc.grid.getBoundingClientRect(), range = gr.height - sc.stage.offsetHeight;
             var top = gr.top + (window.scrollY || 0) + ((k + 0.5) / sc.figs.length) * range - 86;
             window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
-          } else { sc.started = true; setIdx(sc, k); }
+          } else { sc.started = true; setIdx(sc, k); window.__famGrace = Date.now() + 20000; }
         });
       });
       if (still) { sc.started = true; setIdx(sc, 0); }
@@ -874,8 +874,18 @@
       function autoArm() {
         autoClear();
         if (reduce || autoHold || !autoVisible || document.hidden) return;
-        autoTimer = setTimeout(function () { autoTimer = 0; go(a + 1); autoArm(); }, AUTO_DELAY);
+        autoTimer = setTimeout(function () { autoTimer = 0; go(a + 1); autoArm(); }, Math.max(AUTO_DELAY, (window.__famGrace || 0) - Date.now()));
       }
+      /* the projected screen itself flips to the next page of the same project */
+      scenes.forEach(function (sc) {
+        var vw = sc.el.querySelector('.win__view'); if (!vw) return;
+        vw.setAttribute('role', 'button'); vw.setAttribute('tabindex', '0');
+        function nextPage() { sc.started = true; setIdx(sc, (sc.idx + 1) % sc.figs.length); window.__famGrace = Date.now() + 20000; autoArm(); }
+        vw.addEventListener('click', nextPage);
+        vw.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); nextPage(); } });
+      });
+      function pageLbl() { var ar = rtl(); scenes.forEach(function (sc) { var vw = sc.el.querySelector('.win__view'); if (vw) vw.setAttribute('aria-label', ar ? 'الصفحة التالية في المشروع' : 'Next page of this project'); }); }
+      pageLbl(); new MutationObserver(pageLbl).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
       orbit.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || fine) { autoHold = true; autoClear(); } });
       orbit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' || fine) { autoHold = false; autoArm(); } });
       orbit.addEventListener('focusin', function () { if (fine) { autoHold = true; autoClear(); } else { autoArm(); } });
