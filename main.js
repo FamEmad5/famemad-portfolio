@@ -5,7 +5,7 @@
   var I18N = {
     en: {
       'nav.work': 'Work', 'nav.about': 'About', 'nav.skills': 'Skills', 'nav.experience': 'Experience', 'nav.contact': 'Contact',
-      'hero.tag': 'Portfolio, 2026', 'hero.place': 'Cairo, Egypt', 'hero.open': 'Open for freelance',
+      'motion': 'Motion', 'hero.tag': 'Portfolio, 2026', 'hero.place': 'Cairo, Egypt', 'hero.open': 'Open for freelance',
       'hero.role1': 'WordPress', 'hero.role2': '& PHP developer',
       'hero.lead': 'I build multilingual WordPress sites and the custom code behind them: custom themes, custom plugins, and the logic that holds a site together.',
       'hv.mod': '6 modules in orbit', 'hv.hint': 'move to tilt / click to pulse',
@@ -49,7 +49,7 @@
     },
     ar: {
       'nav.work': 'الأعمال', 'nav.about': 'عني', 'nav.skills': 'المهارات', 'nav.experience': 'الخبرة', 'nav.contact': 'تواصل',
-      'hero.tag': 'بورتفوليو 2026', 'hero.place': 'القاهرة، مصر', 'hero.open': 'متاح لمشاريع فريلانس',
+      'motion': 'الحركة', 'hero.tag': 'بورتفوليو 2026', 'hero.place': 'القاهرة، مصر', 'hero.open': 'متاح لمشاريع فريلانس',
       'hero.role1': 'مطوّر ووردبريس', 'hero.role2': 'و PHP',
       'hero.lead': 'أبني مواقع ووردبريس متعددة اللغات، والكود المخصص اللي وراها: قوالب وإضافات مخصصة، والمنطق اللي ماسك الموقع من الأول للآخر.',
       'hv.mod': 'ست وحدات في المدار', 'hv.hint': 'حرّك للإمالة / اضغط للنبضة',
@@ -96,6 +96,12 @@
 
   var root = document.documentElement;
   root.classList.add('js');
+  var MOTION_KEY = 'fe-motion', motionOff = false;
+  try { motionOff = window.localStorage.getItem(MOTION_KEY) === 'off'; } catch (e) {}
+  if (motionOff) root.classList.add('no-motion');
+  try {
+    if (window.sessionStorage.getItem('fe-skip-launch') === '1') { window.sessionStorage.removeItem('fe-skip-launch'); root.classList.add('no-launch'); }
+  } catch (e) {}
   var langBtn = document.getElementById('langToggle');
   var current = 'en';
 
@@ -115,6 +121,7 @@
       langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     }
     try { localStorage.setItem('fam-lang', lang); } catch (e) {}
+    paintMotion();
     if (window.__fam_after) window.__fam_after();
   }
 
@@ -122,6 +129,29 @@
   var saved = null;
   try { saved = localStorage.getItem('fam-lang'); } catch (e) {}
   if (saved === 'ar' || (!saved && (navigator.language || '').indexOf('ar') === 0)) applyLang('ar');
+
+  /* motion on/off, remembered */
+  var motionBtn = document.getElementById('motionToggle');
+  function paintMotion() {
+    if (!motionBtn) return;
+    var ar = current === 'ar';
+    var label = motionOff ? (ar ? 'تشغيل الحركة' : 'Play motion') : (ar ? 'إيقاف الحركة' : 'Stop motion');
+    motionBtn.setAttribute('aria-pressed', motionOff ? 'false' : 'true');
+    motionBtn.setAttribute('aria-label', label);
+    motionBtn.setAttribute('title', label);
+  }
+  if (motionBtn) {
+    motionBtn.addEventListener('click', function () {
+      motionOff = !motionOff;
+      try { window.localStorage.setItem(MOTION_KEY, motionOff ? 'off' : 'on'); } catch (e) {}
+      try {
+        window.sessionStorage.setItem('fe-scroll', String(window.scrollY || 0));
+        window.sessionStorage.setItem('fe-skip-launch', '1');
+      } catch (e) {}
+      window.location.reload();
+    });
+  }
+  paintMotion();
 
   /* tag extra elements for staggered reveals */
   (function () {
@@ -234,7 +264,7 @@
 
   /* parallax on project shots */
   var pxItems = [].slice.call(document.querySelectorAll('[data-parallax]'));
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = motionOff;
   function parallax() {
     if (staticMode || !pxItems.length) return;
     var vh = window.innerHeight;
@@ -827,6 +857,27 @@
       window.addEventListener('resize', layout);
       new MutationObserver(function () { lbl(); layout(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
       if (window.ResizeObserver) new ResizeObserver(function () { if (sceneEl.clientWidth !== W) layout(); }).observe(sceneEl);
+
+      /* idle auto-advance: the orbit turns by itself when nobody is interacting */
+      var AUTO_DELAY = 6000, autoTimer = 0, autoHold = false, autoVisible = false;
+      var fine = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)').matches : true;
+      function autoClear() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = 0; } }
+      function autoArm() {
+        autoClear();
+        if (reduce || autoHold || !autoVisible || document.hidden) return;
+        autoTimer = setTimeout(function () { autoTimer = 0; go(a + 1); autoArm(); }, AUTO_DELAY);
+      }
+      orbit.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' || fine) { autoHold = true; autoClear(); } });
+      orbit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' || fine) { autoHold = false; autoArm(); } });
+      orbit.addEventListener('focusin', function () { if (fine) { autoHold = true; autoClear(); } else { autoArm(); } });
+      orbit.addEventListener('focusout', function () { autoHold = false; autoArm(); });
+      orbit.addEventListener('pointerdown', autoArm);
+      orbit.addEventListener('click', autoArm);
+      orbit.addEventListener('keydown', autoArm);
+      document.addEventListener('visibilitychange', autoArm);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { autoVisible = es[0].isIntersecting; autoArm(); }, { threshold: 0.25 }).observe(orbit);
+      } else { autoVisible = true; autoArm(); }
     })();
 
     /* scroll-driven frame */
@@ -934,6 +985,16 @@
       m.addEventListener('pointerleave', function () { m.style.setProperty('--cry', '0deg'); m.style.setProperty('--crx', '0deg'); });
     });
   })();
+
+  try {
+    var sy = window.sessionStorage.getItem('fe-scroll');
+    if (sy !== null) {
+      window.sessionStorage.removeItem('fe-scroll');
+      var syv = parseInt(sy, 10) || 0;
+      window.scrollTo(0, syv);
+      onScroll();
+    }
+  } catch (e) {}
 
   var yr = document.getElementById('year');
   if (yr) yr.textContent = String(new Date().getFullYear());
