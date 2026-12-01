@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fe-motion')==='off')document.documentElement.classList.add('no-motion')}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,6 +35,7 @@
   <div class="hud mono" aria-hidden="true"><i></i><span id="hudSector" data-i18n="hud.launch">Launch</span><b id="hudClock">T+00:00</b></div>
   <div class="top__end">
     <a class="top__cta" href="#contact" data-i18n="nav.contact">Contact</a>
+    <button class="motion" id="motionToggle" type="button" aria-pressed="true" aria-label="Stop motion" title="Stop motion"><i aria-hidden="true"></i><span data-i18n="motion">Motion</span></button>
     <button class="lang" id="langToggle" type="button" aria-label="Switch language">ع</button>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i></button>
   </div>
