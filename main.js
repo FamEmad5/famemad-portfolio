@@ -684,12 +684,13 @@
 
     /* project scenes: scroll-scrubbed stage with per-project transitions */
     var scenes = [].slice.call(document.querySelectorAll('.scene')).map(function (el) {
-      return { el: el, grid: el.querySelector('.scene__grid'), stage: el.querySelector('.scene__stage'), figs: [].slice.call(el.querySelectorAll('.view')), tabs: [].slice.call(el.querySelectorAll('.scene__tabs button')), step: el.querySelector('.win__step'), idx: -1, started: false };
+      return { el: el, grid: el.querySelector('.scene__grid'), stage: el.querySelector('.scene__stage'), figs: [].slice.call(el.querySelectorAll('.view')), tabs: [].slice.call(el.querySelectorAll('.scene__tabs button')), step: el.querySelector('.win__step'), pip: el.querySelector('.win__pip'), idx: -1, started: false };
     });
     var stickyMQ = window.matchMedia ? window.matchMedia('(min-width:900px)') : { matches: false };
     function setIdx(sc, i) {
       if (i === sc.idx) return;
       sc.idx = i;
+      if (sc.pip) sc.pip.style.transform = 'translateX(' + (i * 16) + 'px)';
       for (var q = 0; q < sc.figs.length; q++) {
         sc.figs[q].classList.toggle('on', q === i);
         sc.figs[q].classList.toggle('past', q < i);
