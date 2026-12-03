@@ -45,7 +45,6 @@
       'contact.eyebrow': 'Contact', 'contact.chan': 'Open channel', 'contact.email': 'Email', 'contact.send': 'Send a message',
       'contact.l1': 'Have a site', 'contact.l2': 'that needs', 'contact.l3': 'doing properly?',
       'contact.phone': 'Phone / WhatsApp', 'contact.cv': 'CV', 'contact.cvfile': 'PDF, one page',
-      'nav.review': 'Science review',
     },
     ar: {
       'nav.work': 'الأعمال', 'nav.about': 'عني', 'nav.skills': 'المهارات', 'nav.experience': 'الخبرة', 'nav.contact': 'تواصل',
@@ -89,7 +88,6 @@
       'contact.eyebrow': 'تواصل', 'contact.chan': 'قناة مفتوحة', 'contact.email': 'الإيميل', 'contact.send': 'ابعت رسالة',
       'contact.l1': 'عندك موقع', 'contact.l2': 'محتاج يتعمل', 'contact.l3': 'صح؟',
       'contact.phone': 'تليفون / واتساب', 'contact.cv': 'السيرة', 'contact.cvfile': 'PDF صفحة واحدة',
-      'nav.review': 'مراجعة علمية',
     }
   };
   var TITLES = { en: 'Fam Emad · WordPress & PHP Developer', ar: 'فام عماد · مطوّر ووردبريس و PHP' };
